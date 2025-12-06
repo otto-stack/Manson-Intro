@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>藍神中文 | Manson Chinese</title>
+    <meta name="description" content="Manson Blue God Chinese - DSE 中文科專業補習，專科專教，成績保證。">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+        
+        :root {
+            --primary-dark: #0f172a;
+            --primary-blue: #1e3a8a;
+            --accent-gold: #d4af37;
+            --text-body: #334155;
+            --bg-light: #f8fafc;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-body);
+        }
+
+        h1, h2, h3, h4, .serif-font {
+            font-family: 'Noto Serif TC', serif;
+        }
+
+        /* Hero Background */
+        .hero-bg {
+            background-color: var(--primary-dark);
+            /* Ensure the image url is quoted properly */
+            background-image: linear-gradient(rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.85)), url('學生上課.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .gold-text {
+            color: var(--accent-gold);
+            background: linear-gradient(to right, #d4af37, #f3e5ab, #d4af37);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            color: #d4af37; /* Fallback */
+        }
+        
+        .tab-btn {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .tab-btn.active {
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent-gold);
+        }
+
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+
+        .feature-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Image styling */
+        .profile-image-container {
+            border: 4px solid var(--accent-gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        /* --- Scroll Reveal Animation --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); /* Soft ease-out */
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stagger delays for grids */
+        .delay-100 { transition-delay: 0.1s; }
+        .delay-200 { transition-delay: 0.2s; }
+        .delay-300 { transition-delay: 0.3s; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <img src="logo .png" alt="Manson Logo" class="h-12 w-auto object-contain">
+                    <div class="flex flex-col">
+                        <span class="text-xl font-bold text-slate-900 serif-font tracking-wide">藍神中文</span>
+                        <span class="text-[10px] text-slate-500 uppercase tracking-widest">Manson Chinese</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-12">
+                    <button onclick="switchTab('profile')" id="nav-profile" class="tab-btn active text-slate-600 hover:text-slate-900 text-lg">
+                        導師簡介
+                    </button>
+                    <button onclick="switchTab('courses')" id="nav-courses" class="tab-btn text-slate-600 hover:text-slate-900 text-lg">
+                        課程專區
+                    </button>
+                </nav>
+
+                <!-- CTA -->
+                <a href="https://wa.link/iyr24t" target="_blank" class="hidden md:flex bg-slate-900 text-white px-6 py-2 rounded-sm hover:bg-slate-800 transition items-center gap-2 text-sm font-medium">
+                    <i class="fab fa-whatsapp"></i> 課程查詢
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-slate-900 text-2xl" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-50 border-t p-4 space-y-4">
+            <button onclick="switchTab('profile'); document.getElementById('mobile-menu').classList.add('hidden')" class="block w-full text-left font-bold text-slate-800 py-2">導師簡介</button>
+            <button onclick="switchTab('courses'); document.getElementById('mobile-menu').classList.add('hidden')" class="block w-full text-left font-bold text-slate-800 py-2">課程專區</button>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- SECTION 1: TEACHER PROFILE -->
+    <!-- ========================================== -->
+    <main id="view-profile" class="content-section active">
+        
+        <!-- Profile Hero -->
+        <section class="hero-bg text-white py-24 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col-reverse md:flex-row items-center gap-12">
+                <div class="md:w-1/2 z-10 reveal">
+                    <div class="inline-block border border-amber-400 text-amber-400 px-3 py-1 text-sm tracking-widest mb-6 bg-slate-900/50 backdrop-blur-sm">
+                        DSE 中文 / 中考雙科 5**
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-bold mb-6 serif-font leading-tight drop-shadow-lg">
+                        青出於藍<br>
+                        <span class="gold-text">更勝於藍</span>
+                    </h1>
+                    <p class="text-slate-200 text-lg mb-8 leading-relaxed max-w-2xl drop-shadow-md">
+                        中文有參考答案，但沒有標準答案。我可以教你寫出評分準則裏的答案，也可以幫助你找到你人生的答案。
+                    </p>
+                    <div class="flex gap-6 text-sm tracking-widest text-slate-300">
+                        <span>#專科專教</span>
+                        <span>#概念教學</span>
+                        <span>#MansonChinese</span>
+                    </div>
+                </div>
+                <!-- Portrait -->
+                <div class="md:w-1/2 flex justify-center md:justify-end z-10 relative reveal delay-200">
+                    <div class="relative w-[300px] h-[300px] md:w-[400px] md:h-[400px]">
+                        <!-- Decorative glow -->
+                        <div class="absolute inset-0 bg-blue-500 rounded-full filter blur-[100px] opacity-30"></div>
+                        <!-- Main Image -->
+                        <img src="Image of teacher .jpg" alt="Manson Blue God" class="w-full h-full object-contain relative z-10 drop-shadow-2xl hover:scale-105 transition duration-500">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About / Credentials -->
+        <section class="py-20 bg-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-4 serif-font">關於 Manson</h2>
+                    <div class="w-16 h-1 bg-amber-400 mx-auto"></div>
+                </div>
+                
+                <div class="flex flex-col md:flex-row gap-12 items-center">
+                    <div class="md:w-1/2 prose prose-lg text-slate-600 reveal">
+                        <p class="text-xl font-serif text-slate-800 mb-6 leading-relaxed">
+                            「藍神中文」這個名字並不是自傲，而是我相信<span class="text-blue-700 font-bold">「青出於藍」</span>的道理。
+                        </p>
+                        <p class="mb-4">
+                            我始終相信只要我能達到目標，你們也可以成功。學生缺乏的往往不是能力，而是一個合適的老師。
+                        </p>
+                        <p class="mb-6">
+                            <strong>系出名門 —— 香港中文大學中文系</strong>，並在 DSE 考獲雙科 5**。
+                            <br>
+                            作為科班出身的應試專家，我深知考試遊戲規則，更明白學生在傳統教學下的無力感。
+                        </p>
+                        <div class="flex gap-4">
+                            <div class="flex items-center text-sm font-bold text-slate-800">
+                                <i class="fas fa-check-circle text-amber-500 mr-2"></i> 中大中文系
+                            </div>
+                            <div class="flex items-center text-sm font-bold text-slate-800">
+                                <i class="fas fa-check-circle text-amber-500 mr-2"></i> 雙科 5**
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Evidence Image -->
+                    <div class="md:w-1/2 reveal delay-200">
+                        <div class="bg-slate-100 p-2 rounded-lg shadow-xl transform rotate-2 hover:rotate-0 transition duration-500">
+                            <img src="DSE 成績單 .png" alt="DSE 5** Certificate" class="w-full h-auto rounded border border-slate-200">
+                            <p class="text-center text-xs text-slate-500 mt-2">DSE 實戰佳績證明</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Teaching Philosophy -->
+        <section class="py-20 bg-slate-900 text-white relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-3xl font-bold text-white mb-4 serif-font">教學雙重目標</h2>
+                    <p class="text-slate-400">面對不同需求的學生，我有兩套教學方針</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-slate-800/50 backdrop-blur border border-slate-700 p-10 hover:bg-slate-800 transition duration-300 reveal">
+                        <div class="text-amber-400 text-5xl mb-6 opacity-20 font-serif">01</div>
+                        <h3 class="text-2xl font-bold mb-4">成就目標</h3>
+                        <p class="text-slate-300 mb-4 leading-relaxed">
+                            針對不喜歡中文、只求分數的學生。我講求快狠準。我會用最<strong>簡單直白</strong>、<strong>可量化</strong>的方式（框架、公式），助你高效達標。
+                        </p>
+                    </div>
+                    <div class="bg-slate-800/50 backdrop-blur border border-slate-700 p-10 hover:bg-slate-800 transition duration-300 reveal delay-200">
+                        <div class="text-amber-400 text-5xl mb-6 opacity-20 font-serif">02</div>
+                        <h3 class="text-2xl font-bold mb-4">追求意義</h3>
+                        <p class="text-slate-300 mb-4 leading-relaxed">
+                            針對喜歡中文的學生。中文不只是科目，更是語言與文化。我會引導你們感受文學之美，滿足心中對於「讀中文」的意義追求。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Teaching Style Features with Class Photo -->
+        <section class="py-20 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="order-2 md:order-1 grid grid-cols-2 gap-4">
+                        <div class="p-6 bg-white shadow-sm rounded-lg text-center reveal">
+                            <i class="fab fa-whatsapp text-3xl text-slate-800 mb-3"></i>
+                            <h4 class="font-bold">有問必答</h4>
+                            <p class="text-xs text-slate-500 mt-1">24/7 秒回</p>
+                        </div>
+                        <div class="p-6 bg-white shadow-sm rounded-lg text-center reveal delay-100">
+                            <i class="fas fa-edit text-3xl text-slate-800 mb-3"></i>
+                            <h4 class="font-bold">客製化評語</h4>
+                            <p class="text-xs text-slate-500 mt-1">針對性建議</p>
+                        </div>
+                        <div class="p-6 bg-white shadow-sm rounded-lg text-center reveal delay-200">
+                            <i class="fas fa-cubes text-3xl text-slate-800 mb-3"></i>
+                            <h4 class="font-bold">框架式教學</h4>
+                            <p class="text-xs text-slate-500 mt-1">抽象概念具體化</p>
+                        </div>
+                        <div class="p-6 bg-white shadow-sm rounded-lg text-center reveal delay-300">
+                            <i class="fas fa-heart text-3xl text-slate-800 mb-3"></i>
+                            <h4 class="font-bold">積極關注</h4>
+                            <p class="text-xs text-slate-500 mt-1">亦師亦友</p>
+                        </div>
+                    </div>
+                    <div class="order-1 md:order-2 reveal">
+                        <h2 class="text-3xl font-bold text-slate-900 mb-6 serif-font">藍神教學特色</h2>
+                        <div class="rounded-2xl overflow-hidden shadow-2xl rotate-1 hover:rotate-0 transition duration-500">
+                            <img src="學生上課.jpg" alt="Classroom Environment" class="w-full h-auto object-cover">
+                        </div>
+                        <p class="text-sm text-center text-slate-500 mt-4 italic">真實課堂側拍，學習氣氛濃厚</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================== -->
+    <!-- SECTION 2: COURSES -->
+    <!-- ========================================== -->
+    <main id="view-courses" class="content-section">
+        
+        <!-- Course Header -->
+        <section class="bg-white py-16 border-b border-gray-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+                <span class="text-amber-600 font-bold tracking-widest text-xs uppercase mb-2 block">Curriculum</span>
+                <h1 class="text-4xl md:text-5xl font-bold text-slate-900 serif-font mb-6">課程專區</h1>
+                <p class="text-slate-500 max-w-2xl mx-auto">
+                    從基礎鍛造到神器煉成，提供完整的升學階梯。<br>配合獨家精美筆記，讓學習成為享受。
+                </p>
+            </div>
+        </section>
+
+        <!-- Course Cards with Covers -->
+        <section class="py-16 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                
+                <!-- F4/5 Regular -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col md:flex-row feature-card reveal">
+                    <div class="md:w-1/3 relative">
+                        <img src="Notes cover 6.jpg" alt="Foundation Course Note" class="w-full h-full object-cover absolute inset-0">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6">
+                            <div class="text-white">
+                                <span class="text-xs font-bold bg-amber-500 text-black px-2 py-1 rounded">Regular</span>
+                                <h3 class="text-2xl font-bold mt-2">F4/5 基礎鍛造</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3 p-8">
+                        <p class="text-slate-600 mb-6 font-medium">循序漸進，將抽象概念具體化。建立穩固語文根基。</p>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <ul class="space-y-2 text-sm text-slate-600">
+                                <li class="font-bold text-slate-900 border-b pb-1 mb-2">卷一：閱讀</li>
+                                <li><i class="fas fa-check text-green-500 mr-2"></i> 萬能答題框架</li>
+                                <li><i class="fas fa-check text-green-500 mr-2"></i> 文言拆解分析</li>
+                                <li><i class="fas fa-check text-green-500 mr-2"></i> 定期派送範文教學</li>
+                            </ul>
+                            <ul class="space-y-2 text-sm text-slate-600">
+                                <li class="font-bold text-slate-900 border-b pb-1 mb-2">卷二：寫作</li>
+                                <li><i class="fas fa-check text-green-500 mr-2"></i> 直觀高分作文框架</li>
+                                <li><i class="fas fa-check text-green-500 mr-2"></i> 大量例子及佳詞佳句，拒絕背誦老土罐頭句天子</li>
+                                <li><i class="fas fa-check text-green-500 mr-2"></i> 融入歷考名著素材</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- F6 Advanced (Split Part 1: Course) -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col md:flex-row feature-card reveal">
+                    <div class="md:w-1/3 relative">
+                        <img src="Notes cover 8.jpg" alt="Advanced Course Note" class="w-full h-full object-cover absolute inset-0">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6">
+                            <div class="text-white">
+                                <span class="text-xs font-bold bg-red-500 text-white px-2 py-1 rounded">F6 課程</span>
+                                <h3 class="text-2xl font-bold mt-2">神器煉成</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3 p-8">
+                        <p class="text-slate-600 mb-6 font-medium">針對 F6 學生設計，極具針對性的教學內容，最短時間考得 DSE-Ready 狀態。</p>
+                        <ul class="space-y-3 text-sm text-slate-600">
+                            <li><i class="fas fa-check-circle text-red-500 mr-2"></i> <strong>每月獨立主題：</strong>極具針對性，確保全面覆蓋考點。</li>
+                            <li><i class="fas fa-check-circle text-red-500 mr-2"></i> <strong>備戰 DSE 配套：</strong>附送「文言詞彙必備之選」、「十二篇範文詳解筆記」。</li>
+                            <li><i class="fas fa-check-circle text-red-500 mr-2"></i> <strong>極速提升：</strong>DSE 前極速熟習技巧，預備好迎戰公開試。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- F6 Mock Class (Split Part 2: Mock) -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col md:flex-row feature-card border-l-8 border-purple-600 reveal">
+                    <div class="md:w-1/3 relative">
+                        <img src="Notes cover 7.jpg" alt="Mock Class Note" class="w-full h-full object-cover absolute inset-0">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6">
+                            <div class="text-white">
+                                <span class="text-xs font-bold bg-purple-600 text-white px-2 py-1 rounded">F6 實戰</span>
+                                <h3 class="text-2xl font-bold mt-2">Mock Class</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3 p-8">
+                        <p class="text-slate-600 mb-6 font-medium">精心炮製的實戰訓練，保持學生最佳應試狀態。</p>
+                        
+                        <!-- Emphasized Banner -->
+                        <div class="mb-6 p-4 bg-purple-50 rounded-lg border border-purple-200 shadow-sm">
+                            <div class="flex items-start">
+                                <i class="fas fa-medal text-purple-600 text-xl mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-bold text-purple-900 text-lg mb-1">一堂一習 Mock</h4>
+                                    <p class="text-purple-700 font-bold">絕對獨家及仿效 DSE 出題趨勢及模式</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-purple-50 p-4 rounded-lg">
+                                <h4 class="font-bold text-purple-900 mb-2 flex items-center"><i class="fas fa-file-alt mr-2"></i> 課堂安排</h4>
+                                <p class="text-sm text-purple-800">一個月三堂及一堂解卷班。</p>
+                            </div>
+                            <div class="bg-purple-50 p-4 rounded-lg">
+                                <h4 class="font-bold text-purple-900 mb-2 flex items-center"><i class="fas fa-plus-circle mr-2"></i> 額外配套</h4>
+                                <p class="text-sm text-purple-800">額外附送文言文 Mock 作為課後練習。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Intensive Courses (Grid) -->
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Summer / Intensive -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition group reveal">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="Notes cover 9.jpg" alt="Intensive Note" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <div class="absolute top-2 right-2 bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded">Intensive</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg mb-2">極速補底課程</h3>
+                            <!-- Updated and Emphasized Text -->
+                            <p class="text-sm text-blue-700 font-bold mb-2">
+                                兩個月追回一整年進度！
+                            </p>
+                            <p class="text-xs text-slate-500 mb-4">
+                                將所有必學技巧及概念濃縮至兩個月內，極速掌握 DSE 關鍵。
+                            </p>
+                            <ul class="text-sm space-y-1 text-slate-700">
+                                <li>• 卷一答題框架</li>
+                                <li>• 卷二速成教學</li>
+                                <li>• 附送 Full Set Mock</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 12 Chapters -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition group reveal delay-100">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="Notes cover 5.jpg" alt="12 Chapters Note" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <div class="absolute top-2 right-2 bg-green-600 text-white text-xs font-bold px-2 py-1 rounded">範文</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg mb-2">十二篇範文 Intensive</h3>
+                            <p class="text-xs text-slate-500 mb-4">穩固甲部分數</p>
+                            <ul class="text-sm space-y-1 text-slate-700">
+                                <li>• 靈活課堂安排</li>
+                                <li>• 獨家試題 + Mock</li>
+                                <li>• Live / Video 重溫</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- TIP CLASS -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition group reveal delay-200">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="Notes cover 5.jpg" alt="Tip Class Note" class="w-full h-full object-cover group-hover:scale-110 transition duration-500 brightness-75 sepia">
+                            <div class="absolute top-2 right-2 bg-amber-500 text-white text-xs font-bold px-2 py-1 rounded">TIP CLASS</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg mb-2">十二篇範文 TIP CLASS</h3>
+                            <p class="text-xs text-slate-500 mb-4">大考前補底，穩固範文分數</p>
+                            <ul class="text-sm space-y-1 text-slate-700">
+                                <li>• 去蕪存菁，重溫重點</li>
+                                <li>• 大量計時獨家試題</li>
+                                <li>• 預計考核篇章及題型</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Extra Resources (Updated Layout without Image) -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition group border border-slate-200 flex flex-col reveal delay-300">
+                        
+                        <!-- Text Section -->
+                        <div class="w-full p-6 flex flex-col justify-center">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center group-hover:bg-amber-100 transition shrink-0">
+                                    <img src="logo .png" alt="Manson Logo" class="h-6 opacity-80">
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg leading-tight">全方位課程配套</h3>
+                                    <p class="text-[10px] text-slate-500">專屬教材 & 針對性訓練</p>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-slate-700">
+                                <div class="flex items-start"><span class="text-amber-500 mr-2">•</span> <span><strong>獨家主筆記</strong> <span class="text-xs text-slate-500">- 針對性練習</span></span></div>
+                                <div class="flex items-start"><span class="text-amber-500 mr-2">•</span> <span><strong>佳詞佳句合集</strong> <span class="text-xs text-slate-500">- 含《實用詞彙》</span></span></div>
+                                <div class="flex items-start"><span class="text-amber-500 mr-2">•</span> <span><strong>人物例子集成</strong> <span class="text-xs text-slate-500">- 古今中外例子</span></span></div>
+                                <div class="flex items-start"><span class="text-amber-500 mr-2">•</span> <span><strong>星級範文集</strong> <span class="text-xs text-slate-500">- 5** 範文示範</span></span></div>
+                                <div class="flex items-start"><span class="text-amber-500 mr-2">•</span> <span><strong>客製化長文</strong> <span class="text-xs text-slate-500">- 量身訂做題材</span></span></div>
+                                <div class="flex items-start"><span class="text-amber-500 mr-2">•</span> <span><strong>甲部精讀天書</strong> <span class="text-xs text-slate-500">- 範文重點總結</span></span></div>
+                                <div class="col-span-2 flex items-start"><span class="text-amber-500 mr-2">•</span> <span><strong>十二篇範文詳解筆記</strong> <span class="text-[10px] bg-slate-100 px-1 rounded text-slate-500">F6/Intensive</span></span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <img src="logo .png" alt="Footer Logo" class="h-8 opacity-80">
+                <span class="font-bold text-slate-300">Manson Chinese</span>
+            </div>
+            <div class="text-sm">
+                &copy; 2023 Manson Blue God Chinese. All rights reserved.
+            </div>
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-amber-400 transition"><i class="fab fa-instagram text-xl"></i></a>
+                <a href="https://wa.link/iyr24t" target="_blank" class="hover:text-amber-400 transition"><i class="fab fa-whatsapp text-xl"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Scroll Reveal Animation Script
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1 // Trigger when 10% of element is visible
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all elements with .reveal class
+            const revealElements = document.querySelectorAll('.reveal');
+            revealElements.forEach(el => observer.observe(el));
+            
+            // Re-trigger observation when tab switches (since display changes)
+            window.switchTab = function(tabName) {
+                // Update Navigation State
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                document.getElementById('nav-' + tabName).classList.add('active');
+
+                // Get Target Section
+                const targetSection = document.getElementById('view-' + tabName);
+                
+                // 1. Reset animations immediately (hide elements)
+                targetSection.querySelectorAll('.reveal').forEach(el => {
+                    el.classList.remove('active');
+                });
+
+                // 2. Hide all sections, Show target
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                targetSection.classList.add('active');
+
+                // 3. Scroll to top instantly
+                window.scrollTo({ top: 0, behavior: 'auto' });
+
+                // 4. Force Observer to re-check immediately since display changed
+                // (No need to re-observe if already observed, but we rely on intersection change due to display:block)
+            }
+        });
+    </script>
+</body>
+</html>
